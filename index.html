@@ -29,15 +29,15 @@ body {
   font-family: 'DM Sans', sans-serif;
   background: var(--cream);
   color: var(--steel);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.65;
   overflow-x: hidden;
 }
 
 /* ── NAV ──────────────────────────────────────────────────────────────────── */
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-  height: 64px;
+  height: 76px;
   display: flex; align-items: center;
   padding: 0 40px;
   background: rgba(245,244,240,0.97);
@@ -54,7 +54,7 @@ nav {
 }
 .nav-logo-top {
   font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 900; font-size: 20px;
+  font-weight: 900; font-size: 28px;
   letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--ink);
 }
@@ -62,7 +62,49 @@ nav {
 .nav-logo-sub {
   font-size: 9px; font-weight: 400; letter-spacing: 0.22em;
   text-transform: uppercase; color: var(--mid);
-  margin-top: 1px;
+  margin-top: 2px;
+}
+/* Phone dropdown in nav */
+.nav-phone-drop {
+  position: relative; display: flex; align-items: center;
+}
+.nav-phone-btn {
+  display: flex; align-items: center; gap: 7px;
+  background: none; border: none; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
+  color: var(--mid); padding: 6px 10px; border-radius: 100px;
+  transition: background 0.18s, color 0.18s;
+}
+.nav-phone-btn:hover { background: var(--warm); color: var(--ink); }
+.nav-phone-btn svg { flex-shrink: 0; }
+.nav-phone-menu {
+  display: none; position: absolute; top: calc(100% + 8px); right: 0;
+  background: var(--white);
+  border: 1px solid var(--stone);
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+  min-width: 220px;
+  z-index: 300;
+  overflow: hidden;
+}
+.nav-phone-drop.open .nav-phone-menu { display: block; }
+.nav-phone-item {
+  display: flex; flex-direction: column;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--warm);
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.nav-phone-item:last-child { border-bottom: none; }
+.nav-phone-item:hover { background: var(--warm); }
+.nav-phone-item-label {
+  font-size: 9px; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--orange); margin-bottom: 3px;
+}
+.nav-phone-item-num {
+  font-size: 15px; font-weight: 600; color: var(--ink);
+  letter-spacing: 0.02em;
 }
 .nav-center {
   display: flex; align-items: center; gap: 4px;
@@ -85,6 +127,13 @@ nav {
   transition: color 0.18s;
 }
 .nav-phone:hover { color: var(--orange); }
+
+/* custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--orange-h); }
+* { scrollbar-width: thin; scrollbar-color: var(--orange) var(--cream); }
 .nav-quote {
   display: inline-block;
   border: 1.5px solid var(--orange);
@@ -100,7 +149,7 @@ nav {
 /* ── HERO ─────────────────────────────────────────────────────────────────── */
 .hero {
   min-height: 100vh;
-  padding-top: 64px;
+  padding-top: 76px;
   display: grid;
   grid-template-columns: 1fr 480px;
   position: relative;
@@ -297,7 +346,7 @@ nav {
   color: var(--ink); margin-bottom: 20px;
 }
 .about-body {
-  font-size: 16px; font-weight: 300; color: var(--mid);
+  font-size: 16px; font-weight: 400; color: var(--steel);
   line-height: 1.8; margin-bottom: 32px;
 }
 .about-right { display: flex; flex-direction: column; gap: 0; }
@@ -320,7 +369,7 @@ nav {
   text-transform: uppercase; color: var(--ink);
   letter-spacing: 0.02em; margin-bottom: 6px;
 }
-.about-point-body { font-size: 14px; color: var(--mid); line-height: 1.7; }
+.about-point-body { font-size: 15px; color: var(--steel); line-height: 1.7; }
 
 /* ── SERVICES ──────────────────────────────────────────────────────────────── */
 #services {
@@ -366,7 +415,7 @@ nav {
   text-transform: uppercase; color: var(--ink);
   letter-spacing: 0.02em;
 }
-.svc-desc { font-size: 14px; color: var(--mid); line-height: 1.65; max-width: 520px; }
+.svc-desc { font-size: 15px; color: var(--steel); line-height: 1.65; max-width: 520px; }
 .svc-tags { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
 .tag {
   font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
@@ -644,7 +693,7 @@ nav {
   letter-spacing: 0.02em; margin-bottom: 8px;
   margin-top: 8px;
 }
-.tstep-body { font-size: 15px; color: var(--mid); line-height: 1.7; }
+.tstep-body { font-size: 15px; color: var(--steel); line-height: 1.7; }
 
 /* ── QUOTE ─────────────────────────────────────────────────────────────────── */
 #quote { padding: 0; }
@@ -836,7 +885,23 @@ footer {
       <li><a href="#process">Process</a></li>
     </ul>
     <div class="nav-right">
-      <a href="tel:3306801153" class="nav-phone">(330) 680-1153</a>
+      <div class="nav-phone-drop" id="phoneDropdown">
+        <button class="nav-phone-btn" id="phoneBtn" aria-expanded="false" aria-haspopup="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call Us
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="nav-phone-menu" role="menu">
+          <a href="tel:3306801153" class="nav-phone-item" role="menuitem">
+            <span class="nav-phone-item-label">Shop Line</span>
+            <span class="nav-phone-item-num">(330) 680-1153</span>
+          </a>
+          <a href="tel:3302966923" class="nav-phone-item" role="menuitem">
+            <span class="nav-phone-item-label">Bob Leskos — Direct</span>
+            <span class="nav-phone-item-num">(330) 296-6923</span>
+          </a>
+        </div>
+      </div>
       <a href="#quote" class="nav-quote">Get a Quote</a>
     </div>
   </div>
@@ -845,13 +910,13 @@ footer {
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-left">
-    <div class="hero-tag">ISO Compliant · Family Owned · Ravenna, Ohio</div>
+    <div class="hero-tag">ISO Compliant · FBE · Family Owned · Ravenna, Ohio</div>
     <h1 class="hero-h1">
       Tight<br>
       Toler<em>ances.</em><br>
       Right Parts.
     </h1>
-    <p class="hero-desc">CNC milling, Wire EDM, and surface grinding — machined to spec, every time. 55+ years of combined experience on the floor.</p>
+    <p class="hero-desc">CNC milling, Wire EDM, stamping, and surface grinding — machined to spec, every time. 55+ years of combined experience on the floor.</p>
     <div class="hero-btns">
       <a href="#quote" class="btn-fill">Request a Quote</a>
       <a href="#services" class="btn-line">Our Capabilities</a>
@@ -874,12 +939,12 @@ footer {
           <span class="hstat-desc">Compliant quality standards</span>
         </div>
         <div class="hstat">
-          <span class="hstat-val"><em>6</em></span>
+          <span class="hstat-val"><em>7</em></span>
           <span class="hstat-desc">Core machining services</span>
         </div>
         <div class="hero-iso">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-          DMG Mori · Wire EDM · Grinding
+          Mori/Seiki · Wire EDM · Stamping · Grinding
         </div>
       </div>
     </div>
@@ -889,20 +954,22 @@ footer {
 <!-- TICKER -->
 <div class="ticker">
   <div class="ticker-track">
-    <span class="ticker-item"><span class="ticker-dot"></span>DMG Mori Duravertical 5100</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Mori/Seiki CNC Machining</span>
     <span class="ticker-item"><span class="ticker-dot"></span>Wire EDM</span>
     <span class="ticker-item"><span class="ticker-dot"></span>Surface Grinding</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Stamping · 75-Ton &amp; 150-Ton Bliss Presses</span>
     <span class="ticker-item"><span class="ticker-dot"></span>Progressive Die Tooling</span>
     <span class="ticker-item"><span class="ticker-dot"></span>AutoCAD &amp; Mastercam Accepted</span>
-    <span class="ticker-item"><span class="ticker-dot"></span>ISO Compliant</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>ISO Compliant · FBE Certified</span>
     <span class="ticker-item"><span class="ticker-dot"></span>4-Slide &amp; Roll Form Tooling</span>
     <span class="ticker-item"><span class="ticker-dot"></span>Family Owned · Ravenna, Ohio</span>
-    <span class="ticker-item"><span class="ticker-dot"></span>DMG Mori Duravertical 5100</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Mori/Seiki CNC Machining</span>
     <span class="ticker-item"><span class="ticker-dot"></span>Wire EDM</span>
     <span class="ticker-item"><span class="ticker-dot"></span>Surface Grinding</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Stamping · 75-Ton &amp; 150-Ton Bliss Presses</span>
     <span class="ticker-item"><span class="ticker-dot"></span>Progressive Die Tooling</span>
     <span class="ticker-item"><span class="ticker-dot"></span>AutoCAD &amp; Mastercam Accepted</span>
-    <span class="ticker-item"><span class="ticker-dot"></span>ISO Compliant</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>ISO Compliant · FBE Certified</span>
     <span class="ticker-item"><span class="ticker-dot"></span>4-Slide &amp; Roll Form Tooling</span>
     <span class="ticker-item"><span class="ticker-dot"></span>Family Owned · Ravenna, Ohio</span>
   </div>
@@ -937,7 +1004,7 @@ footer {
         <div class="about-point-num">03</div>
         <div>
           <div class="about-point-title">Production CNC Capacity</div>
-          <div class="about-point-body">Our DMG Mori Duravertical 5100 keeps us competitive on production runs. Send us your files — AutoCAD, Mastercam 2D or 3D — and we'll run it.</div>
+          <div class="about-point-body">Two Mori/Seiki CNC machining centers keep us competitive on production runs. Send us your files — AutoCAD, Mastercam 2D or 3D — and we'll run it.</div>
         </div>
       </div>
       <div class="about-point">
@@ -945,6 +1012,13 @@ footer {
         <div>
           <div class="about-point-title">Family Owned, Personally Run</div>
           <div class="about-point-body">No layers of management between you and the people machining your parts. You deal directly with the shop — fast answers, no runaround.</div>
+        </div>
+      </div>
+      <div class="about-point">
+        <div class="about-point-num">05</div>
+        <div>
+          <div class="about-point-title">Female Business Enterprise</div>
+          <div class="about-point-body">Die-Namic Tool &amp; Die is a certified Female Business Enterprise (FBE) — bringing diversity certification to your supply chain without compromising on capability or precision.</div>
         </div>
       </div>
     </div>
@@ -965,7 +1039,7 @@ footer {
       <div class="svc-row">
         <div class="svc-num">01</div>
         <div class="svc-name">CNC Milling</div>
-        <div class="svc-desc">High-precision milling on our DMG Mori Duravertical 5100. Complex geometries, tight tolerances, and production volumes handled with consistency.</div>
+        <div class="svc-desc">High-precision milling on our Mori/Seiki CNC machining centers. Complex geometries, tight tolerances, and production volumes handled with consistency. 4-axis capability available.</div>
         <div class="svc-tags"><span class="tag">DMG Mori</span><span class="tag">Production</span></div>
       </div>
       <div class="svc-row">
@@ -994,6 +1068,12 @@ footer {
       </div>
       <div class="svc-row">
         <div class="svc-num">06</div>
+        <div class="svc-name">Stamping</div>
+        <div class="svc-desc">Metal stamping on our 75-ton and 150-ton Bliss OBI presses. Ideal for high-volume production parts, blanking, piercing, and forming operations.</div>
+        <div class="svc-tags"><span class="tag">75-Ton Bliss</span><span class="tag">150-Ton Bliss</span><span class="tag">OBI Press</span></div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-num">07</div>
         <div class="svc-name">Custom Parts &amp; Molds</div>
         <div class="svc-desc">One-off and short-run custom components for molds and specialty machines. We work from your files and deliver to print — no guesswork.</div>
         <div class="svc-tags"><span class="tag">Custom</span><span class="tag">Short Run</span><span class="tag">Molds</span></div>
@@ -1011,24 +1091,36 @@ footer {
       <p class="eq-body">Top-tier machines, maintained to perform. CNC and manual capability side by side — so we can handle production runs and one-offs with equal precision.</p>
       <div class="eq-table">
         <div class="eq-row">
+          <span class="eq-row-name">Mori/Seiki DuraVertical (×2)</span>
+          <span class="eq-row-detail">CNC milling · 4-axis</span>
+        </div>
+        <div class="eq-row">
+          <span class="eq-row-name">Charmilles Robofil 510</span>
+          <span class="eq-row-detail">Wire EDM</span>
+        </div>
+        <div class="eq-row">
+          <span class="eq-row-name">Charmilles Robofil 290P</span>
+          <span class="eq-row-detail">Wire EDM</span>
+        </div>
+        <div class="eq-row">
+          <span class="eq-row-name">Boyar-Schultz SGS-1230AHD</span>
+          <span class="eq-row-detail">Surface grinding</span>
+        </div>
+        <div class="eq-row">
+          <span class="eq-row-name">75-Ton Bliss OBI Press</span>
+          <span class="eq-row-detail">Stamping &amp; forming</span>
+        </div>
+        <div class="eq-row">
+          <span class="eq-row-name">150-Ton Bliss OBI Press</span>
+          <span class="eq-row-detail">Stamping &amp; forming</span>
+        </div>
+        <div class="eq-row">
           <span class="eq-row-name">Bridgeport Milling Machines</span>
           <span class="eq-row-detail">Manual milling</span>
         </div>
         <div class="eq-row">
           <span class="eq-row-name">Engine Lathes</span>
           <span class="eq-row-detail">Turning &amp; threading</span>
-        </div>
-        <div class="eq-row">
-          <span class="eq-row-name">Surface Grinders</span>
-          <span class="eq-row-detail">Flat &amp; parallel finishing</span>
-        </div>
-        <div class="eq-row">
-          <span class="eq-row-name">Wire EDM System</span>
-          <span class="eq-row-detail">Complex profile cutting</span>
-        </div>
-        <div class="eq-row">
-          <span class="eq-row-name">Bliss Presses</span>
-          <span class="eq-row-detail">Stamping &amp; forming</span>
         </div>
         <div class="eq-row">
           <span class="eq-row-name">AutoCAD &amp; Mastercam</span>
@@ -1038,12 +1130,12 @@ footer {
     </div>
     <div class="eq-right">
       <div class="eq-feature-label">Featured Machine</div>
-      <div class="eq-feature-name">DMG Mori<br>Duravertical<br>5100</div>
-      <p class="eq-feature-body">Our primary CNC machining center. High-performance vertical milling with the rigidity and accuracy to hold tight tolerances across production-volume runs.</p>
+      <div class="eq-feature-name">Mori/Seiki<br>DuraVertical<br>(×2)</div>
+      <p class="eq-feature-body">Two Mori/Seiki CNC machining centers running side by side. High-performance vertical milling with 4-axis capability — built for tight tolerances across production-volume runs.</p>
       <div class="eq-specs">
-        <div class="eq-spec">[Confirm: axis configuration]</div>
-        <div class="eq-spec">[Confirm: spindle / speed specs]</div>
-        <div class="eq-spec">Production volume capacity</div>
+        <div class="eq-spec">4-axis capability</div>
+        <div class="eq-spec">Two machines — increased capacity</div>
+        <div class="eq-spec">Production volume runs</div>
         <div class="eq-spec">Programmed via Mastercam 3D</div>
       </div>
     </div>
@@ -1125,17 +1217,17 @@ footer {
         </div>
       </div>
       <div class="gitem" data-idx="1">
-        <img src="assets/parts-flatlay-2.jpg" alt="Machined parts">
+        <img src="assets/dmg-mori-wide.jpg" alt="Mori/Seiki DuraVertical">
         <div class="gitem-info">
-          <div class="gitem-cat">Finished Parts</div>
-          <div class="gitem-name">Ring Gears &amp; Die Sections</div>
+          <div class="gitem-cat">CNC Machining</div>
+          <div class="gitem-name">Mori/Seiki DuraVertical</div>
         </div>
       </div>
       <div class="gitem" data-idx="2">
-        <img src="assets/dmg-mori-wide.jpg" alt="DMG Mori Dura Vertical 5100">
+        <img src="assets/dmg-mori-close.jpg" alt="Mori/Seiki — close up">
         <div class="gitem-info">
           <div class="gitem-cat">CNC Machining</div>
-          <div class="gitem-name">DMG Mori Dura Vertical 5100</div>
+          <div class="gitem-name">Mori/Seiki — Control Panel</div>
         </div>
       </div>
       <div class="gitem" data-idx="3">
@@ -1146,24 +1238,24 @@ footer {
         </div>
       </div>
       <div class="gitem" data-idx="4">
-        <img src="assets/parts-flatlay-1.jpg" alt="Machined components">
+        <img src="assets/edm-510-front.jpg" alt="Robofil 510 front">
         <div class="gitem-info">
-          <div class="gitem-cat">Finished Parts</div>
-          <div class="gitem-name">Precision Machined Components</div>
+          <div class="gitem-cat">Wire EDM</div>
+          <div class="gitem-name">Robofil 510 — Front View</div>
         </div>
       </div>
       <div class="gitem" data-idx="5">
-        <img src="assets/part-assembly.jpg" alt="Punch and die assembly">
-        <div class="gitem-info">
-          <div class="gitem-cat">Die Tooling</div>
-          <div class="gitem-name">Multi-Tier Punch &amp; Die Assembly</div>
-        </div>
-      </div>
-      <div class="gitem" data-idx="6">
         <img src="assets/edm-290p.jpg" alt="Charmilles Robofil 290P">
         <div class="gitem-info">
           <div class="gitem-cat">Wire EDM</div>
           <div class="gitem-name">Charmilles Robofil 290P</div>
+        </div>
+      </div>
+      <div class="gitem" data-idx="6">
+        <img src="assets/edm-290p-panel.jpg" alt="Robofil 290P control panel">
+        <div class="gitem-info">
+          <div class="gitem-cat">Wire EDM</div>
+          <div class="gitem-name">Robofil 290P — Control Panel</div>
         </div>
       </div>
       <div class="gitem" data-idx="7">
@@ -1287,6 +1379,7 @@ footer {
           <option>CNC Milling</option>
           <option>Wire EDM</option>
           <option>Surface Grinding</option>
+          <option>Stamping</option>
           <option>Progressive Die Tooling</option>
           <option>4-Slide / Roll Form Tooling</option>
           <option>Custom Parts / Molds</option>
@@ -1312,10 +1405,14 @@ footer {
       <div>
         <div class="f-brand-name">Die<em>-</em>Namic</div>
         <div class="f-brand-sub">Tool &amp; Die</div>
-        <p class="f-tagline">Family-owned CNC machine shop in Ravenna, Ohio. Precision parts, tight tolerances, and 55+ years of combined experience on every job.</p>
+        <p class="f-tagline">Family-owned, FBE-certified precision machine shop in Ravenna, Ohio. CNC milling, Wire EDM, stamping, and surface grinding — 55+ years of combined experience on every job.</p>
         <div class="f-iso">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
           ISO Compliant
+        </div>
+        <div class="f-iso" style="margin-top:8px;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Female Business Enterprise
         </div>
       </div>
       <div class="f-col">
@@ -1324,6 +1421,7 @@ footer {
           <li><a href="#services">CNC Milling</a></li>
           <li><a href="#services">Wire EDM</a></li>
           <li><a href="#services">Surface Grinding</a></li>
+          <li><a href="#services">Stamping</a></li>
           <li><a href="#services">Progressive Die</a></li>
           <li><a href="#services">4-Slide &amp; Roll Form</a></li>
           <li><a href="#services">Custom Parts</a></li>
@@ -1350,7 +1448,7 @@ footer {
     </div>
     <div class="footer-bottom">
       <span>© 2026 Die-Namic Tool &amp; Die. All rights reserved.</span>
-      <span>Ravenna, Ohio · CNC Machining · Wire EDM · Surface Grinding</span>
+      <span>Ravenna, Ohio · CNC Machining · Wire EDM · Stamping · Surface Grinding · FBE Certified</span>
     </div>
   </div>
 </footer>
@@ -1407,6 +1505,25 @@ footer {
     e.preventDefault(); zone.style.borderColor = '';
     const f = e.dataTransfer.files;
     if (f.length) zone.querySelector('p').innerHTML = `<strong>${f.length} file(s) ready</strong>`;
+  });
+
+  // Phone dropdown
+  const phoneBtn = document.getElementById('phoneBtn');
+  const phoneDrop = document.getElementById('phoneDropdown');
+  phoneBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    const isOpen = phoneDrop.classList.toggle('open');
+    phoneBtn.setAttribute('aria-expanded', isOpen);
+  });
+  document.addEventListener('click', () => {
+    phoneDrop.classList.remove('open');
+    phoneBtn.setAttribute('aria-expanded', false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      phoneDrop.classList.remove('open');
+      phoneBtn.setAttribute('aria-expanded', false);
+    }
   });
 
   // Submit feedback
